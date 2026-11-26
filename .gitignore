@@ -1,0 +1,45 @@
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# model caches and local data
+.cache/
+data/sources/*
+!data/sources/.gitkeep
+data/gkb/
+*.sqlite
+*.db
+
+# frontend
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# evaluation outputs (commit selected runs deliberately with `git add -f`)
+evals/results/*
+!evals/results/README.md
+!evals/results/eval-20261010T045706Z.json
+!evals/results/eval-20261010T045706Z.md
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/

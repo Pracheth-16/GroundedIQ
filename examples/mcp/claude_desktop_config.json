@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "groundediq": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/ABSOLUTE/PATH/TO/GroundedIQ",
+        "run",
+        "groundediq-mcp"
+      ]
+    }
+  }
+}

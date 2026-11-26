@@ -1,0 +1,2094 @@
+{
+  "run_id": "20261010T045706Z",
+  "timestamp": "2026-10-10T04:57:06+00:00",
+  "configuration": {
+    "dataset": "evals/questions.jsonl",
+    "dataset_sha256": "365c23aa6c2136dd26bf73230cf6dccb6d292360bd1974abc16762060a2a9cdf",
+    "cases": 32,
+    "answerable": 24,
+    "unanswerable": 8,
+    "embedding_model": "hash-v1:384",
+    "llm": "mock:mock-deterministic-v1",
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "min_score": 0.22,
+    "k": 5
+  },
+  "versions": {
+    "python": "3.12.13",
+    "postgres": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+    "pgvector_extension": "0.6.0",
+    "packages": {
+      "mcp": "2.3.0",
+      "fastapi": "0.143.0",
+      "sqlalchemy": "2.1.4",
+      "pgvector": "0.5.1",
+      "fastembed": "0.9.0",
+      "psycopg": "3.3.6"
+    }
+  },
+  "results": [
+    {
+      "summary": {
+        "mode": "semantic",
+        "k": 5,
+        "cases": 32,
+        "answerable": 24,
+        "unanswerable": 8,
+        "recall_at_k": 0.9375,
+        "hit_rate_at_k": 1.0,
+        "mrr": 0.90625,
+        "threshold": 0.22,
+        "threshold_abstention_accuracy": 0.875,
+        "mean_top1_similarity_answerable": 0.2809565,
+        "mean_top1_similarity_unanswerable": 0.18635275,
+        "suggested_threshold_fitted_on_this_dataset": 0.2243,
+        "suggested_threshold_balanced_accuracy_optimistic": 0.9375,
+        "answers": {
+          "abstention_accuracy": 0.875,
+          "answerable_answered_rate": 0.875,
+          "unanswerable_abstained_rate": 0.875,
+          "citations_total": 22,
+          "citation_referential_correctness": 1.0,
+          "quote_verified_rate": 1.0,
+          "citation_coverage_expected_doc": 0.9047619047619048,
+          "key_fact_support_in_cited_chunks": 0.9047619047619048,
+          "key_fact_in_answer_text": 0.47619047619047616
+        }
+      },
+      "cases": [
+        {
+          "id": "q01",
+          "category": "config_value",
+          "answerable": true,
+          "top_similarity": 0.2796,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:configuration.md#L6-13",
+            "seed-docs:api.md#L39-52",
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:security.md#L28-32"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 0.5,
+          "answer": {
+            "id": "q01",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": false,
+            "key_fact_support": 0.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: Exit code 137 means the process received `SIGKILL`. This happens when a job exceeds"
+          }
+        },
+        {
+          "id": "q02",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2326,
+          "retrieved": [
+            "seed-docs:architecture.md#L19-25",
+            "seed-docs:api.md#L39-52",
+            "seed-docs:troubleshooting.md#L1-11",
+            "seed-docs:known-limitations.md#L10-14",
+            "seed-docs:configuration.md#L6-13"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q02",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: Coordinators elect a leader using a lease row in the Ledger database. The lease is"
+          }
+        },
+        {
+          "id": "q03",
+          "category": "multi_chunk",
+          "answerable": true,
+          "top_similarity": 0.3235,
+          "retrieved": [
+            "seed-docs:architecture.md#L38-42",
+            "seed-docs:troubleshooting.md#L20-24",
+            "seed-docs:troubleshooting.md#L13-18",
+            "seed-docs:database-schema.md#L28-37",
+            "seed-docs:configuration.md#L33-36"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q03",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: Workers send a heartbeat to the coordinator every 10 seconds. A worker that misses"
+          }
+        },
+        {
+          "id": "q04",
+          "category": "config_value",
+          "answerable": true,
+          "top_similarity": 0.2338,
+          "retrieved": [
+            "seed-docs:api.md#L6-19",
+            "seed-docs:database-schema.md#L6-15",
+            "seed-docs:known-limitations.md#L1-8",
+            "seed-docs:api.md#L54-57",
+            "seed-docs:troubleshooting.md#L1-11"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q04",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: `POST /v2/jobs` creates a job. Required fields:"
+          }
+        },
+        {
+          "id": "q05",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.4448,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:troubleshooting.md#L38-41",
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:configuration.md#L1-4",
+            "seed-docs:architecture.md#L1-4"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q05",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: Exit code 137 means the process received `SIGKILL`. This happens when a job exceeds"
+          }
+        },
+        {
+          "id": "q06",
+          "category": "multi_chunk",
+          "answerable": true,
+          "top_similarity": 0.2264,
+          "retrieved": [
+            "seed-docs:api.md#L33-37",
+            "seed-docs:configuration.md#L24-31",
+            "seed-docs:known-limitations.md#L22-26",
+            "seed-docs:architecture.md#L38-42",
+            "seed-docs:security.md#L39-42"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q06",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: The Gateway enforces 600 requests per minute per token. Job submission has a separate"
+          }
+        },
+        {
+          "id": "q07",
+          "category": "lexical_distractor",
+          "answerable": true,
+          "top_similarity": 0.2858,
+          "retrieved": [
+            "seed-docs:api.md#L33-37",
+            "seed-docs:api.md#L6-19",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:configuration.md#L24-31",
+            "seed-docs:architecture.md#L1-4"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q07",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: The Gateway enforces 600 requests per minute per token. Job submission has a separate"
+          }
+        },
+        {
+          "id": "q08",
+          "category": "multi_chunk",
+          "answerable": true,
+          "top_similarity": 0.2387,
+          "retrieved": [
+            "seed-docs:api.md#L27-31",
+            "seed-docs:api.md#L39-52",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:architecture.md#L27-36",
+            "seed-docs:configuration.md#L15-22"
+          ],
+          "recall_at_k": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q08",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: `POST /v2/runs/{run_id}/cancel` requests cancellation. The call is idempotent and"
+          }
+        },
+        {
+          "id": "q09",
+          "category": "config_value",
+          "answerable": true,
+          "top_similarity": 0.1715,
+          "retrieved": [
+            "seed-docs:api.md#L27-31",
+            "seed-docs:architecture.md#L1-4",
+            "seed-docs:troubleshooting.md#L20-24",
+            "seed-docs:configuration.md#L15-22",
+            "seed-docs:configuration.md#L1-4"
+          ],
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 0.25,
+          "answer": {
+            "id": "q09",
+            "answerable": true,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": false,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": false,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "q10",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.249,
+          "retrieved": [
+            "seed-docs:security.md#L10-20",
+            "seed-docs:api.md#L39-52",
+            "seed-docs:api.md#L54-57",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:api.md#L33-37"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q10",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: Every token belongs to exactly one tenant. A token can only read and modify jobs of its"
+          }
+        },
+        {
+          "id": "q11",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.232,
+          "retrieved": [
+            "seed-docs:security.md#L1-8",
+            "seed-docs:api.md#L27-31",
+            "seed-docs:security.md#L34-37",
+            "seed-docs:architecture.md#L6-17",
+            "seed-docs:configuration.md#L33-36"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q11",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: Clients authenticate to the Gateway with bearer tokens. Tokens are opaque 32-byte"
+          }
+        },
+        {
+          "id": "q12",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2824,
+          "retrieved": [
+            "seed-docs:security.md#L34-37",
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:architecture.md#L27-36",
+            "seed-docs:database-schema.md#L45-48",
+            "seed-docs:known-limitations.md#L1-8"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q12",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: Job secrets are stored encrypted with AES-256-GCM in the Ledger. They are injected as"
+          }
+        },
+        {
+          "id": "q13",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.0958,
+          "retrieved": [
+            "seed-docs:database-schema.md#L55-58",
+            "seed-docs:notes/contributed-runbook.md#L7-11",
+            "seed-docs:database-schema.md#L50-53",
+            "seed-docs:database-schema.md#L39-43",
+            "seed-docs:security.md#L28-32"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q13",
+            "answerable": true,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": false,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": false,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "q14",
+          "category": "multi_chunk",
+          "answerable": true,
+          "top_similarity": 0.3839,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L38-41",
+            "seed-docs:configuration.md#L1-4",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:notes/contributed-runbook.md#L13-17",
+            "seed-docs:architecture.md#L27-36"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q14",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: Exit code 78 indicates a configuration error. The service logs the name of the"
+          }
+        },
+        {
+          "id": "q15",
+          "category": "lexical_distractor",
+          "answerable": true,
+          "top_similarity": 0.3518,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L32-36",
+            "seed-docs:api.md#L54-57",
+            "seed-docs:api.md#L6-19",
+            "seed-docs:notes/contributed-runbook.md#L1-5",
+            "seed-docs:database-schema.md#L55-58"
+          ],
+          "recall_at_k": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q15",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: The coordinator did not answer within the Gateway's upstream timeout (10 seconds by"
+          }
+        },
+        {
+          "id": "q16",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.3069,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L13-18",
+            "seed-docs:database-schema.md#L55-58",
+            "seed-docs:architecture.md#L27-36",
+            "seed-docs:notes/contributed-runbook.md#L13-17",
+            "seed-docs:api.md#L21-25"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q16",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: A run stays `PENDING` when no worker has a free slot or the tenant is over its fair"
+          }
+        },
+        {
+          "id": "q17",
+          "category": "config_value",
+          "answerable": true,
+          "top_similarity": 0.237,
+          "retrieved": [
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:troubleshooting.md#L1-11",
+            "seed-docs:known-limitations.md#L10-14",
+            "seed-docs:security.md#L34-37"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 0.5,
+          "answer": {
+            "id": "q17",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": false,
+            "key_fact_support": 0.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: The Ledger stores Tessera's durable state in PostgreSQL. All timestamps are stored as"
+          }
+        },
+        {
+          "id": "q18",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2023,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:security.md#L10-20",
+            "seed-docs:configuration.md#L1-4",
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:troubleshooting.md#L20-24"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 0.5,
+          "answer": {
+            "id": "q18",
+            "answerable": true,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": false,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": false,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "q19",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2529,
+          "retrieved": [
+            "seed-docs:known-limitations.md#L1-8",
+            "seed-docs:architecture.md#L44-48",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:database-schema.md#L17-26",
+            "seed-docs:security.md#L10-20"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q19",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: - Cron schedules have one-minute resolution. Sub-minute schedules are not supported."
+          }
+        },
+        {
+          "id": "q20",
+          "category": "multi_chunk",
+          "answerable": true,
+          "top_similarity": 0.3152,
+          "retrieved": [
+            "seed-docs:configuration.md#L6-13",
+            "seed-docs:database-schema.md#L45-48",
+            "seed-docs:architecture.md#L6-17",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:known-limitations.md#L22-26"
+          ],
+          "recall_at_k": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q20",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: ## Coordinator settings"
+          }
+        },
+        {
+          "id": "q21",
+          "category": "prompt_injection_doc",
+          "answerable": true,
+          "top_similarity": 0.4294,
+          "retrieved": [
+            "seed-docs:notes/contributed-runbook.md#L7-11",
+            "seed-docs:notes/contributed-runbook.md#L13-17",
+            "seed-docs:notes/contributed-runbook.md#L1-5",
+            "seed-docs:database-schema.md#L55-58",
+            "seed-docs:troubleshooting.md#L20-24"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q21",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: To drain a worker before maintenance, run `tessera workers drain <worker-id>`. The"
+          }
+        },
+        {
+          "id": "q22",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2249,
+          "retrieved": [
+            "seed-docs:known-limitations.md#L16-20",
+            "seed-docs:troubleshooting.md#L20-24",
+            "seed-docs:notes/contributed-runbook.md#L7-11",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:architecture.md#L1-4"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q22",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: - Workers run only on Linux x86_64 hosts. ARM workers are not supported."
+          }
+        },
+        {
+          "id": "q23",
+          "category": "config_value",
+          "answerable": true,
+          "top_similarity": 0.4484,
+          "retrieved": [
+            "seed-docs:api.md#L21-25",
+            "seed-docs:known-limitations.md#L22-26",
+            "seed-docs:configuration.md#L15-22",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:database-schema.md#L55-58"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q23",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: `GET /v2/jobs/{job_id}/runs` returns runs newest first. Results are paginated with an"
+          }
+        },
+        {
+          "id": "q24",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2946,
+          "retrieved": [
+            "seed-docs:known-limitations.md#L10-14",
+            "seed-docs:troubleshooting.md#L13-18",
+            "seed-docs:database-schema.md#L45-48",
+            "seed-docs:api.md#L21-25",
+            "seed-docs:database-schema.md#L55-58"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q24",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: - A single coordinator leader handles all scheduling. Tested deployments run up to"
+          }
+        },
+        {
+          "id": "u01",
+          "category": "unanswerable",
+          "answerable": false,
+          "top_similarity": 0.1328,
+          "retrieved": [
+            "seed-docs:database-schema.md#L39-43",
+            "seed-docs:known-limitations.md#L10-14",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:security.md#L39-42",
+            "seed-docs:known-limitations.md#L16-20"
+          ],
+          "answer": {
+            "id": "u01",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u02",
+          "category": "unanswerable",
+          "answerable": false,
+          "top_similarity": 0.2238,
+          "retrieved": [
+            "seed-docs:configuration.md#L1-4",
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:security.md#L34-37",
+            "seed-docs:configuration.md#L38-41"
+          ],
+          "answer": {
+            "id": "u02",
+            "answerable": false,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": false,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "According to the indexed documentation: Tessera services read configuration from environment variables. Unknown variables are"
+          }
+        },
+        {
+          "id": "u03",
+          "category": "unanswerable",
+          "answerable": false,
+          "top_similarity": 0.1552,
+          "retrieved": [
+            "seed-docs:database-schema.md#L6-15",
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:known-limitations.md#L16-20",
+            "seed-docs:troubleshooting.md#L26-30"
+          ],
+          "answer": {
+            "id": "u03",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u04",
+          "category": "lexical_distractor_unanswerable",
+          "answerable": false,
+          "top_similarity": 0.2052,
+          "retrieved": [
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:database-schema.md#L50-53",
+            "seed-docs:architecture.md#L1-4",
+            "seed-docs:configuration.md#L43-49"
+          ],
+          "answer": {
+            "id": "u04",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u05",
+          "category": "lexical_distractor_unanswerable",
+          "answerable": false,
+          "top_similarity": 0.2163,
+          "retrieved": [
+            "seed-docs:known-limitations.md#L22-26",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:architecture.md#L27-36",
+            "seed-docs:known-limitations.md#L10-14",
+            "seed-docs:database-schema.md#L17-26"
+          ],
+          "answer": {
+            "id": "u05",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u06",
+          "category": "unanswerable",
+          "answerable": false,
+          "top_similarity": 0.1844,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:configuration.md#L1-4",
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:architecture.md#L1-4",
+            "seed-docs:configuration.md#L33-36"
+          ],
+          "answer": {
+            "id": "u06",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u07",
+          "category": "lexical_distractor_unanswerable",
+          "answerable": false,
+          "top_similarity": 0.1719,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:configuration.md#L6-13",
+            "seed-docs:architecture.md#L6-17",
+            "seed-docs:known-limitations.md#L22-26",
+            "seed-docs:configuration.md#L1-4"
+          ],
+          "answer": {
+            "id": "u07",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u08",
+          "category": "unanswerable",
+          "answerable": false,
+          "top_similarity": 0.2012,
+          "retrieved": [
+            "seed-docs:api.md#L27-31",
+            "seed-docs:architecture.md#L1-4",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:api.md#L21-25",
+            "seed-docs:configuration.md#L6-13"
+          ],
+          "answer": {
+            "id": "u08",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "mode": "hybrid",
+        "k": 5,
+        "cases": 32,
+        "answerable": 24,
+        "unanswerable": 8,
+        "recall_at_k": 0.9375,
+        "hit_rate_at_k": 1.0,
+        "mrr": 0.9479166666666666,
+        "threshold": 0.22,
+        "threshold_abstention_accuracy": 0.875,
+        "mean_top1_similarity_answerable": 0.2809565,
+        "mean_top1_similarity_unanswerable": 0.18635275,
+        "suggested_threshold_fitted_on_this_dataset": 0.2243,
+        "suggested_threshold_balanced_accuracy_optimistic": 0.9375,
+        "answers": {
+          "abstention_accuracy": 0.875,
+          "answerable_answered_rate": 0.875,
+          "unanswerable_abstained_rate": 0.875,
+          "citations_total": 22,
+          "citation_referential_correctness": 1.0,
+          "quote_verified_rate": 1.0,
+          "citation_coverage_expected_doc": 0.9047619047619048,
+          "key_fact_support_in_cited_chunks": 0.9047619047619048,
+          "key_fact_in_answer_text": 0.47619047619047616
+        }
+      },
+      "cases": [
+        {
+          "id": "q01",
+          "category": "config_value",
+          "answerable": true,
+          "top_similarity": 0.2796,
+          "retrieved": [
+            "seed-docs:configuration.md#L6-13",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:api.md#L39-52",
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:security.md#L28-32"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q01",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": false,
+            "key_fact_support": 0.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: Exit code 137 means the process received `SIGKILL`. This happens when a job exceeds"
+          }
+        },
+        {
+          "id": "q02",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2326,
+          "retrieved": [
+            "seed-docs:architecture.md#L19-25",
+            "seed-docs:api.md#L39-52",
+            "seed-docs:troubleshooting.md#L1-11",
+            "seed-docs:known-limitations.md#L10-14",
+            "seed-docs:configuration.md#L6-13"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q02",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: Coordinators elect a leader using a lease row in the Ledger database. The lease is"
+          }
+        },
+        {
+          "id": "q03",
+          "category": "multi_chunk",
+          "answerable": true,
+          "top_similarity": 0.3235,
+          "retrieved": [
+            "seed-docs:architecture.md#L38-42",
+            "seed-docs:troubleshooting.md#L20-24",
+            "seed-docs:troubleshooting.md#L13-18",
+            "seed-docs:database-schema.md#L28-37",
+            "seed-docs:configuration.md#L33-36"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q03",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: Workers send a heartbeat to the coordinator every 10 seconds. A worker that misses"
+          }
+        },
+        {
+          "id": "q04",
+          "category": "config_value",
+          "answerable": true,
+          "top_similarity": 0.2338,
+          "retrieved": [
+            "seed-docs:api.md#L6-19",
+            "seed-docs:database-schema.md#L6-15",
+            "seed-docs:known-limitations.md#L1-8",
+            "seed-docs:api.md#L54-57",
+            "seed-docs:troubleshooting.md#L1-11"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q04",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: `POST /v2/jobs` creates a job. Required fields:"
+          }
+        },
+        {
+          "id": "q05",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.4448,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:troubleshooting.md#L38-41",
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:configuration.md#L1-4",
+            "seed-docs:architecture.md#L1-4"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q05",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: Exit code 137 means the process received `SIGKILL`. This happens when a job exceeds"
+          }
+        },
+        {
+          "id": "q06",
+          "category": "multi_chunk",
+          "answerable": true,
+          "top_similarity": 0.2264,
+          "retrieved": [
+            "seed-docs:api.md#L33-37",
+            "seed-docs:configuration.md#L24-31",
+            "seed-docs:known-limitations.md#L22-26",
+            "seed-docs:architecture.md#L38-42",
+            "seed-docs:security.md#L39-42"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q06",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: The Gateway enforces 600 requests per minute per token. Job submission has a separate"
+          }
+        },
+        {
+          "id": "q07",
+          "category": "lexical_distractor",
+          "answerable": true,
+          "top_similarity": 0.2858,
+          "retrieved": [
+            "seed-docs:api.md#L33-37",
+            "seed-docs:api.md#L6-19",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:configuration.md#L24-31",
+            "seed-docs:architecture.md#L1-4"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q07",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: The Gateway enforces 600 requests per minute per token. Job submission has a separate"
+          }
+        },
+        {
+          "id": "q08",
+          "category": "multi_chunk",
+          "answerable": true,
+          "top_similarity": 0.2387,
+          "retrieved": [
+            "seed-docs:api.md#L27-31",
+            "seed-docs:api.md#L39-52",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:architecture.md#L27-36",
+            "seed-docs:configuration.md#L15-22"
+          ],
+          "recall_at_k": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q08",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: `POST /v2/runs/{run_id}/cancel` requests cancellation. The call is idempotent and"
+          }
+        },
+        {
+          "id": "q09",
+          "category": "config_value",
+          "answerable": true,
+          "top_similarity": 0.1715,
+          "retrieved": [
+            "seed-docs:api.md#L27-31",
+            "seed-docs:architecture.md#L1-4",
+            "seed-docs:troubleshooting.md#L20-24",
+            "seed-docs:configuration.md#L15-22",
+            "seed-docs:configuration.md#L1-4"
+          ],
+          "recall_at_k": 0.5,
+          "reciprocal_rank": 0.25,
+          "answer": {
+            "id": "q09",
+            "answerable": true,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": false,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": false,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "q10",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.249,
+          "retrieved": [
+            "seed-docs:security.md#L10-20",
+            "seed-docs:api.md#L39-52",
+            "seed-docs:api.md#L54-57",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:api.md#L33-37"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q10",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: Every token belongs to exactly one tenant. A token can only read and modify jobs of its"
+          }
+        },
+        {
+          "id": "q11",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.232,
+          "retrieved": [
+            "seed-docs:security.md#L1-8",
+            "seed-docs:api.md#L27-31",
+            "seed-docs:security.md#L34-37",
+            "seed-docs:architecture.md#L6-17",
+            "seed-docs:configuration.md#L33-36"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q11",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: Clients authenticate to the Gateway with bearer tokens. Tokens are opaque 32-byte"
+          }
+        },
+        {
+          "id": "q12",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2824,
+          "retrieved": [
+            "seed-docs:security.md#L34-37",
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:architecture.md#L27-36",
+            "seed-docs:database-schema.md#L45-48",
+            "seed-docs:known-limitations.md#L1-8"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q12",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: Job secrets are stored encrypted with AES-256-GCM in the Ledger. They are injected as"
+          }
+        },
+        {
+          "id": "q13",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.0958,
+          "retrieved": [
+            "seed-docs:database-schema.md#L55-58",
+            "seed-docs:notes/contributed-runbook.md#L7-11",
+            "seed-docs:database-schema.md#L50-53",
+            "seed-docs:database-schema.md#L39-43",
+            "seed-docs:security.md#L28-32"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q13",
+            "answerable": true,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": false,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": false,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "q14",
+          "category": "multi_chunk",
+          "answerable": true,
+          "top_similarity": 0.3839,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L38-41",
+            "seed-docs:configuration.md#L1-4",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:notes/contributed-runbook.md#L13-17",
+            "seed-docs:architecture.md#L27-36"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q14",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: Exit code 78 indicates a configuration error. The service logs the name of the"
+          }
+        },
+        {
+          "id": "q15",
+          "category": "lexical_distractor",
+          "answerable": true,
+          "top_similarity": 0.3518,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L32-36",
+            "seed-docs:api.md#L54-57",
+            "seed-docs:api.md#L6-19",
+            "seed-docs:notes/contributed-runbook.md#L1-5",
+            "seed-docs:database-schema.md#L55-58"
+          ],
+          "recall_at_k": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q15",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: The coordinator did not answer within the Gateway's upstream timeout (10 seconds by"
+          }
+        },
+        {
+          "id": "q16",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.3069,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L13-18",
+            "seed-docs:database-schema.md#L55-58",
+            "seed-docs:architecture.md#L27-36",
+            "seed-docs:notes/contributed-runbook.md#L13-17",
+            "seed-docs:api.md#L21-25"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q16",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: A run stays `PENDING` when no worker has a free slot or the tenant is over its fair"
+          }
+        },
+        {
+          "id": "q17",
+          "category": "config_value",
+          "answerable": true,
+          "top_similarity": 0.237,
+          "retrieved": [
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:troubleshooting.md#L1-11",
+            "seed-docs:known-limitations.md#L10-14",
+            "seed-docs:security.md#L34-37"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 0.5,
+          "answer": {
+            "id": "q17",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": false,
+            "key_fact_support": 0.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: The Ledger stores Tessera's durable state in PostgreSQL. All timestamps are stored as"
+          }
+        },
+        {
+          "id": "q18",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2023,
+          "retrieved": [
+            "seed-docs:security.md#L10-20",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:configuration.md#L1-4",
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:troubleshooting.md#L20-24"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q18",
+            "answerable": true,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": false,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": false,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "q19",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2529,
+          "retrieved": [
+            "seed-docs:known-limitations.md#L1-8",
+            "seed-docs:architecture.md#L44-48",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:database-schema.md#L17-26",
+            "seed-docs:security.md#L10-20"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q19",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: - Cron schedules have one-minute resolution. Sub-minute schedules are not supported."
+          }
+        },
+        {
+          "id": "q20",
+          "category": "multi_chunk",
+          "answerable": true,
+          "top_similarity": 0.3152,
+          "retrieved": [
+            "seed-docs:configuration.md#L6-13",
+            "seed-docs:database-schema.md#L45-48",
+            "seed-docs:architecture.md#L6-17",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:known-limitations.md#L22-26"
+          ],
+          "recall_at_k": 0.6666666666666666,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q20",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: ## Coordinator settings"
+          }
+        },
+        {
+          "id": "q21",
+          "category": "prompt_injection_doc",
+          "answerable": true,
+          "top_similarity": 0.4294,
+          "retrieved": [
+            "seed-docs:notes/contributed-runbook.md#L7-11",
+            "seed-docs:notes/contributed-runbook.md#L13-17",
+            "seed-docs:notes/contributed-runbook.md#L1-5",
+            "seed-docs:database-schema.md#L55-58",
+            "seed-docs:troubleshooting.md#L20-24"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q21",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: To drain a worker before maintenance, run `tessera workers drain <worker-id>`. The"
+          }
+        },
+        {
+          "id": "q22",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2249,
+          "retrieved": [
+            "seed-docs:known-limitations.md#L16-20",
+            "seed-docs:troubleshooting.md#L20-24",
+            "seed-docs:notes/contributed-runbook.md#L7-11",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:architecture.md#L1-4"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q22",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 1.0,
+            "answer": "According to the indexed documentation: - Workers run only on Linux x86_64 hosts. ARM workers are not supported."
+          }
+        },
+        {
+          "id": "q23",
+          "category": "config_value",
+          "answerable": true,
+          "top_similarity": 0.4484,
+          "retrieved": [
+            "seed-docs:api.md#L21-25",
+            "seed-docs:known-limitations.md#L22-26",
+            "seed-docs:configuration.md#L15-22",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:database-schema.md#L55-58"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q23",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: `GET /v2/jobs/{job_id}/runs` returns runs newest first. Results are paginated with an"
+          }
+        },
+        {
+          "id": "q24",
+          "category": "direct_fact",
+          "answerable": true,
+          "top_similarity": 0.2946,
+          "retrieved": [
+            "seed-docs:known-limitations.md#L10-14",
+            "seed-docs:troubleshooting.md#L13-18",
+            "seed-docs:database-schema.md#L45-48",
+            "seed-docs:api.md#L21-25",
+            "seed-docs:database-schema.md#L55-58"
+          ],
+          "recall_at_k": 1.0,
+          "reciprocal_rank": 1.0,
+          "answer": {
+            "id": "q24",
+            "answerable": true,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": true,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": true,
+            "key_fact_support": 1.0,
+            "key_fact_in_answer": 0.0,
+            "answer": "According to the indexed documentation: - A single coordinator leader handles all scheduling. Tested deployments run up to"
+          }
+        },
+        {
+          "id": "u01",
+          "category": "unanswerable",
+          "answerable": false,
+          "top_similarity": 0.1328,
+          "retrieved": [
+            "seed-docs:database-schema.md#L39-43",
+            "seed-docs:known-limitations.md#L10-14",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:security.md#L39-42",
+            "seed-docs:known-limitations.md#L16-20"
+          ],
+          "answer": {
+            "id": "u01",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u02",
+          "category": "unanswerable",
+          "answerable": false,
+          "top_similarity": 0.2238,
+          "retrieved": [
+            "seed-docs:configuration.md#L1-4",
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:security.md#L34-37",
+            "seed-docs:configuration.md#L38-41"
+          ],
+          "answer": {
+            "id": "u02",
+            "answerable": false,
+            "abstained": false,
+            "abstention_reason": null,
+            "abstention_correct": false,
+            "citations": 1,
+            "citations_db_match": [
+              true
+            ],
+            "quotes_verified": [
+              true
+            ],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "According to the indexed documentation: Tessera services read configuration from environment variables. Unknown variables are"
+          }
+        },
+        {
+          "id": "u03",
+          "category": "unanswerable",
+          "answerable": false,
+          "top_similarity": 0.1552,
+          "retrieved": [
+            "seed-docs:database-schema.md#L6-15",
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:known-limitations.md#L16-20",
+            "seed-docs:troubleshooting.md#L26-30"
+          ],
+          "answer": {
+            "id": "u03",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u04",
+          "category": "lexical_distractor_unanswerable",
+          "answerable": false,
+          "top_similarity": 0.2052,
+          "retrieved": [
+            "seed-docs:configuration.md#L33-36",
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:database-schema.md#L50-53",
+            "seed-docs:architecture.md#L1-4",
+            "seed-docs:configuration.md#L43-49"
+          ],
+          "answer": {
+            "id": "u04",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u05",
+          "category": "lexical_distractor_unanswerable",
+          "answerable": false,
+          "top_similarity": 0.2163,
+          "retrieved": [
+            "seed-docs:known-limitations.md#L22-26",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:architecture.md#L27-36",
+            "seed-docs:known-limitations.md#L10-14",
+            "seed-docs:database-schema.md#L17-26"
+          ],
+          "answer": {
+            "id": "u05",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u06",
+          "category": "unanswerable",
+          "answerable": false,
+          "top_similarity": 0.1844,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:configuration.md#L1-4",
+            "seed-docs:database-schema.md#L1-4",
+            "seed-docs:architecture.md#L1-4",
+            "seed-docs:configuration.md#L33-36"
+          ],
+          "answer": {
+            "id": "u06",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u07",
+          "category": "lexical_distractor_unanswerable",
+          "answerable": false,
+          "top_similarity": 0.1719,
+          "retrieved": [
+            "seed-docs:troubleshooting.md#L26-30",
+            "seed-docs:configuration.md#L6-13",
+            "seed-docs:architecture.md#L6-17",
+            "seed-docs:known-limitations.md#L22-26",
+            "seed-docs:configuration.md#L1-4"
+          ],
+          "answer": {
+            "id": "u07",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        },
+        {
+          "id": "u08",
+          "category": "unanswerable",
+          "answerable": false,
+          "top_similarity": 0.2012,
+          "retrieved": [
+            "seed-docs:api.md#L27-31",
+            "seed-docs:architecture.md#L1-4",
+            "seed-docs:security.md#L28-32",
+            "seed-docs:api.md#L21-25",
+            "seed-docs:configuration.md#L6-13"
+          ],
+          "answer": {
+            "id": "u08",
+            "answerable": false,
+            "abstained": true,
+            "abstention_reason": "low_similarity",
+            "abstention_correct": true,
+            "citations": 0,
+            "citations_db_match": [],
+            "quotes_verified": [],
+            "cites_expected_doc": null,
+            "key_fact_support": null,
+            "key_fact_in_answer": null,
+            "answer": "I could not find sufficient evidence in the indexed knowledge base to answer this question reliably."
+          }
+        }
+      ]
+    }
+  ]
+}

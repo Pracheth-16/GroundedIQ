@@ -1,0 +1,57 @@
+# Local stack: PostgreSQL + pgvector, and the GroundedIQ API.
+# Every port is bound to 127.0.0.1 so nothing is exposed to your network.
+#
+#   docker compose up -d db          # database only (run the API with uv on the host)
+#   docker compose up -d --build     # database + API container
+#
+# Ollama is NOT started here: run it on the host (see README "Ollama setup").
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: gkb
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gkb_dev_password}
+      POSTGRES_DB: gkb
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gkb -d gkb"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://gkb:${POSTGRES_PASSWORD:-gkb_dev_password}@db:5432/gkb
+      # Inside the container, "localhost" is the container itself. host.docker.internal
+      # reaches the host (built in on Docker Desktop; mapped below for Linux).
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL_DOCKER:-http://host.docker.internal:11434}
+      API_HOST: 0.0.0.0  # inside the container only; the host port below is loopback-bound
+      EMBEDDING_CACHE_DIR: /app/.cache/fastembed
+      # Bare git caches and per-job scratch space for GitHub sources.
+      GKB_DATA_DIR: /app/data/gkb
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - model-cache:/app/.cache
+      - gkb-data:/app/data/gkb
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  model-cache:
+  gkb-data:

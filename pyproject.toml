@@ -1,0 +1,86 @@
+[project]
+name = "groundediq"
+version = "0.1.0"
+description = "Local-first grounded knowledge base: Markdown/Git ingestion, pgvector retrieval, cited answers, and an MCP server."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic==1.20.0",
+    "fastapi==0.143.0",
+    "fastembed==0.9.0",
+    "httpx==0.28.1",
+    "mcp==2.3.0",
+    "numpy==2.5.3",
+    "pgvector==0.5.1",
+    "psycopg[binary]==3.3.6",
+    "pydantic==2.14.0",
+    "pydantic-settings==2.15.0",
+    "sqlalchemy==2.1.4",
+    "structlog==26.1.0",
+    "uvicorn==0.54.0",
+]
+
+[project.scripts]
+groundediq = "groundediq.cli:main"
+groundediq-api = "groundediq.api.app:run"
+groundediq-mcp = "groundediq.mcp_server:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "anyio==4.15.1",
+    "mypy==2.4.0",
+    "pytest==9.1.1",
+    "ruff==0.17.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "N", "C4", "PTH", "TID"]
+ignore = [
+    "PTH123",  # open() is clearer than Path.open() in a few places
+    "RUF001",  # ambiguous unicode in docstrings (∩)
+    "RUF002",
+    "RUF012",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S108", "S603", "S607", "PTH"]
+"scripts/**" = ["S603", "S607", "T201"]
+"migrations/**" = ["N999"]
+"src/groundediq/ingestion/git.py" = ["S603", "S607"]
+"src/groundediq/evaluation/runner.py" = ["E501"]  # markdown table templates
+
+[tool.ruff.lint.isort]
+known-first-party = ["groundediq"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+plugins = ["pydantic.mypy"]
+files = ["src/groundediq"]
+
+[[tool.mypy.overrides]]
+module = ["pgvector.*", "fastembed.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: requires PostgreSQL with pgvector (TEST_DATABASE_URL)",
+    "mcp: spawns the MCP server over stdio (requires TEST_DATABASE_URL)",
+    "live_github: real requests to github.com (opt-in: GKB_LIVE_GITHUB=1)",
+    "live_ollama: real local Ollama (opt-in: GKB_LIVE_OLLAMA=1)",
+    "live_grok: real xAI API call (opt-in: GKB_LIVE_GROK=1 + XAI_API_KEY)",
+]
+filterwarnings = ["ignore::DeprecationWarning:pgvector.*"]

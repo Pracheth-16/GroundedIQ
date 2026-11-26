@@ -1,0 +1,22 @@
+# Sources indexed by `groundediq index`. Only the operator edits this file; API and MCP
+# clients can never add sources or paths.
+#
+# Local paths must be relative to the repository root and resolve inside
+# ALLOWED_SOURCE_ROOTS. Git URLs must appear verbatim in ALLOWED_GIT_REPOSITORIES.
+
+[[sources]]
+name = "seed-docs"
+type = "local"
+path = "./seed_docs"
+
+# Example Git source (disabled). To enable it:
+#   1. add the URL to ALLOWED_GIT_REPOSITORIES in .env
+#   2. set enabled = true
+#   3. for a private repo, export GKB_GIT_TOKEN_UPSTREAM_DOCS=<token>
+[[sources]]
+name = "upstream-docs"
+type = "git"
+url = "https://github.com/modelcontextprotocol/python-sdk"
+ref = "main"
+subdirectory = "docs"
+enabled = false
